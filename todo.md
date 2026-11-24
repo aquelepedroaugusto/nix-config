@@ -1,3 +1,12 @@
 # To-Do
 
-- [ ] Configure the appropriate keyboard layout for the Linux terminal (br-abnt2)
+
+## Terminal
+
+- [x] Configure the appropriate keyboard layout for the Linux console (br-abnt2)
+- [x] Install git
+- [ ] Install neovim
+
+## Window Manager
+
+- [ ] Set up Niri with my previous configuration. (Only the WM)

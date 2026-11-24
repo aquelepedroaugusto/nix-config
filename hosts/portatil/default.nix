@@ -12,6 +12,15 @@
 
   networking.hostName = "portatil";
 
+  # Enable "augusto" user for this laptop.
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+
+    users.augusto =
+      import ../../home/users/augusto;
+  };
+
   # The first version of NixOS installed on this machine, kept for compatibility purposes.
   system.stateVersion = "26.05";
 }

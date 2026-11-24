@@ -7,6 +7,8 @@ let
       specialArgs = { inherit inputs; };
 
       modules = [
+        # Home manager modules that integrates it to the system module.
+        inputs.home-manager.nixosModules.home-manager
         ../hosts/${hostname}
         # Default NixOS modules, present in every configuration.
         ../modules/nixos/base/default.nix
