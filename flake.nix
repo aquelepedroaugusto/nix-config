@@ -22,6 +22,7 @@
 
       imports = [
         ./flake/nixos.nix
+        ./flake/home-manager.nix
       ];
     };
 } 
