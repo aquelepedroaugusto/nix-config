@@ -3,6 +3,7 @@
 {
   imports = [
     ../../../modules/home/profiles/developer.nix
+    ../../../modules/home/profiles/niri.nix
   ];
 
   home = {
