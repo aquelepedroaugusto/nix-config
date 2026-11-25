@@ -6,5 +6,7 @@
     ../common/git.nix
     # CLI tools.
     ../common/cli-tools.nix
+    # Neovim configuration.
+    ../common/neovim.nix
   ];
 }

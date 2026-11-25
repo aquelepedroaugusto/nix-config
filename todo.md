@@ -5,7 +5,7 @@
 
 - [x] Configure the appropriate keyboard layout for the Linux console (br-abnt2)
 - [x] Install git
-- [ ] Install neovim
+- [x] Install neovim
 
 ## Window Manager
 
