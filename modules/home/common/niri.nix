@@ -60,9 +60,8 @@
       # ----- Keybindings -----
       binds = {
 
-        # !!! Binding modes are implemented through wlr-which-key and the config
-        # is present in ./assets/wlr-which-key.yaml in the repo of the nix config.
-        #"Control+Alt+Delete".spawn = ["wlr-which-key" "-k" "Ctrl+Alt+Delete"];
+        # Binding modes are implemented through wlr-which-key.
+        "Control+Alt+Delete".spawn = ["wlr-which-key" "-k" "Ctrl+Alt+Delete"];
 
         # Open a terminal.
         "Mod+Return".spawn = terminal;
