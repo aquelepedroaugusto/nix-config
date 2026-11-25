@@ -8,5 +8,7 @@
     ../common/cli-tools.nix
     # Neovim configuration.
     ../common/neovim.nix
+    # Terminal
+    ../common/terminal.nix
   ];
 }
