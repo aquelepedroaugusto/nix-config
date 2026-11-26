@@ -1,0 +1,190 @@
+/* ==========================================================================
+   Waybar styles
+   ========================================================================== */
+
+
+/* --- Color Variables --- */
+
+@define-color background        #1d2021;
+@define-color background-darker #141616;
+@define-color foreground        #ebdbb2;
+@define-color gray              #928374;
+@define-color green             #98971a;
+@define-color red               #fb4934;
+@define-color purple            #b16287;
+@define-color blue              #458588;
+@define-color orange            #d65d0e;
+
+
+/* --- Global Styles --- */
+
+* {
+  border: none;
+  border-radius: 0;
+}
+
+button:hover {
+  /* Disable weird animation when hovering over certain modules, e.g. workspaces. */
+  box-shadow: inherit;
+  text-shadow: inherit;
+  /* Make the background a little darker when hovering over certain modules. */
+  background: @background-darker;
+}
+
+tooltip * {
+  background: transparent;
+}
+
+tooltip.background {
+  background: rgba(20, 22, 22, 0.95);
+}
+
+tooltip label {
+  color: @foreground;
+  font-family: "JetBrainsMono Nerd Font Mono";
+  font-weight: 500;
+}
+
+
+/* --- Bar Styles --- */
+
+/* Selector used to target the main waybar instance. */
+window#waybar {
+  background: @background;
+  font-family: "JetBrainsMono Nerd Font Mono";
+  font-size: 16px;
+}
+
+label.module {
+  padding: 0 8px;
+}
+
+.modules-left {
+  padding-bottom: 16px;
+}
+
+.modules-right {
+  padding-bottom: 12px;
+}
+
+
+/* --- Workspaces Module Styles --- */
+
+/* Unselected workspaces */
+#workspaces button {
+  color: @gray;
+  font-size: 24px;
+  margin: -4px 1;
+
+  /* Small fix for a problem that arose when changing the default GTK theme,
+     which made the spacing on workspaces weird.
+     See https://github.com/Alexays/Waybar/issues/450#issuecomment-527635548 */
+  min-width: 0;
+  /* Solves a background glitching problem, also introduced by the GTK theme. */
+  background: @background;
+}
+
+/* Selected workspaces */
+#workspaces button.focused {
+  color: @green;
+  font-weight: 900;
+}
+
+#workspaces button.urgent {
+  color: @red;
+}
+
+
+/* --- Sway Binding Mode Module Styles --- */
+
+#mode {
+  border-bottom: 2px solid @purple;
+  color: @purple;
+  font-style: italic;
+  font-weight: 600;
+}
+
+
+/* --- System Tray Styles --- */
+
+#tray menu {
+  background: @background;
+  color: @foreground;
+}
+
+/* Change the color of a tray menu item when hovering over it. */
+#tray menu menuitem:hover {
+  background: @green;
+  color: @background-darker;
+  font-weight: 600;
+}
+
+
+/* --- Clock Module Styles --- */
+
+#clock {
+  color: @foreground;
+  font-size: 15px;
+  margin: 0 -1px;
+}
+
+
+/* --- Bluetooth Module Styles --- */
+
+#bluetooth {
+  color: @foreground;
+  font-size: 20px;
+}
+
+#bluetooth.off,
+#bluetooth.disabled {
+  color: @gray;
+}
+
+#bluetooth.connected {
+  color: @green;
+}
+
+
+/* --- Pulseaudio Module Styles --- */
+
+#pulseaudio {
+  color: @foreground;
+  font-size: 23px;
+}
+
+#pulseaudio.muted,
+#pulseaudio.off {
+  color: @gray;
+}
+
+
+/* --- Network Module Styles --- */
+
+#network {
+  color: @foreground;
+  font-size: 24px;
+  margin-top: -5px;
+}
+
+#network.disconnected,
+#network.disabled {
+  color: @gray;
+}
+
+
+/* --- Notification Center Module Styles --- */
+
+#custom-notification {
+  color: @foreground;
+  font-size: 22px;
+}
+
+
+/* --- Blank Audio Module Styles --- */
+
+#custom-blank-audio {
+  color: @foreground;
+  font-size: 22px;
+  margin-bottom: -3px;
+}

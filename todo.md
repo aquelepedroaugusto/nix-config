@@ -9,9 +9,16 @@
 
 ## Window Manager
 
-- [ ] Set up Niri with my previous configuration. (Only the WM)
+- [x] Set up Niri with my previous configuration. (Only the WM)
+- [ ] Set up waybar.
 
 ## Battery 
 - [ ] Add a battery indicator in the system tray.
 - [ ] Add low battery notifications.
 - [ ] Set up power management profiles.
+
+# Miscellaneous
+
+- [ ] Install Japanese fonts.
+- [ ] Install nerd fonts.
+- [ ] Set up alacritty theme.
