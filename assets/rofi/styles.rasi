@@ -1,0 +1,143 @@
+/* ----- Global Configuration ----- */
+
+* {
+    font: "JetBrainsMono Nerd Font Mono 14";
+
+    /* --- Colors --- */
+
+    background:        #282828;
+    background-darker: #1d2021;
+    foreground:        #ebdbb2;
+    gray:              #928374;
+    green:             #98971a;
+    lightgreen:        #b8bb26;
+}
+
+
+/* ----- Main Window ----- */
+
+window {
+    location:         center;
+    anchor:           center;
+    width:            600px;
+    height:           360px;
+
+    margin:           0px;
+    padding:          0px;
+    border:           2px solid;
+    /* No rounded corners. */
+    border-radius:    0px;
+    border-color:     @gray;
+    background-color: @background-darker;
+}
+
+
+/* ----- Main Box ----- */
+
+mainbox {
+    spacing:          10px;
+    margin:           0px;
+    padding:          30px;
+    background-color: @background-darker;
+    children:         [ "inputbar", "message", "listview" ];
+}
+
+
+/* ----- Input Bar ----- */
+
+inputbar {
+    spacing:          10px;
+    margin:           0 0 20px 0;
+    padding:          10px;
+    border:           2px;
+    border-color:     @gray;
+    background-color: @background;
+    text-color:       @foreground;
+    children:         [ "textbox-prompt-colon", "entry" ];
+}
+
+textbox-prompt-colon {
+    padding:          0px;
+    expand:           false;
+    str:              " ";
+    background-color: inherit;
+    text-color:       inherit;
+}
+
+entry {
+    padding:           0px;
+    background-color:  inherit;
+    text-color:        inherit;
+    cursor:            text;
+    placeholder:       "Search...";
+    placeholder-color: inherit;
+}
+
+
+/* ----- List View ----- */
+
+listview {
+    columns:          1;
+    lines:            4;
+    cycle:            true;
+    dynamic:          true;
+    scrollbar:        false;
+    layout:           vertical;
+    reverse:          false;
+    fixed-height:     true;
+    fixed-columns:    true;
+
+    spacing:          5px;
+    background-color: transparent;
+    text-color:       @foreground;
+    cursor:           "default";
+}
+
+
+/* ----- Elements ----- */
+
+element {
+    spacing:          10px;
+    margin:           0px;
+    padding:          12px;
+    background-color: transparent;
+    text-color:       @foreground;
+    cursor:           pointer;
+
+    /* Get rid of highlighting when selecting an item. */
+    highlight:        none;
+}
+
+/* All states look the same, except for the selected entry. */
+element normal.normal,
+element alternate.normal,
+element normal.urgent,
+element alternate.urgent,
+element normal.active,
+element alternate.active,
+element selected.urgent,
+element selected.active {
+    background-color: inherit;
+    text-color:       @foreground;
+}
+
+element selected.normal {
+    background-color: inherit;
+    text-color:       @lightgreen;
+}
+
+element-icon {
+    background-color: transparent;
+    text-color:       inherit;
+    size:             24px;
+    cursor:           inherit;
+}
+
+element-text {
+    background-color:  transparent;
+    text-color:        inherit;
+    highlight:         inherit;
+    cursor:            inherit;
+    vertical-align:    0.5;
+    horizontal-align:  0.0;
+}

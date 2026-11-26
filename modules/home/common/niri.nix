@@ -71,6 +71,8 @@
         "Mod+b".spawn = ["firefox"];
         # Open secondary browser.
         # "Mod+Shift+b".spawn = ["flatpak" "run" "com.brave.Browser"];
+        # Open application launcher.
+        "Mod+d".spawn = ["rofi" "-show" "drun"];
         # Open bluetooth manager.
         "Mod+F11".spawn = ["alacritty" "--class=bluetui" "-e" "bluetui"];
 
