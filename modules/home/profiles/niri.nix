@@ -6,5 +6,6 @@
     ../common/wlr-which-key.nix
     ../common/waybar.nix
     ../common/rofi.nix
+    ../common/xdg.nix
   ]; 
 }
