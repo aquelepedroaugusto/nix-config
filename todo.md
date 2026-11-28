@@ -12,6 +12,7 @@
 - [x] Set up Niri with my previous configuration. (Only the WM)
 - [x] Set up waybar.
 - [x] Set up notification daemon.
+- [x] Set up display manager.
 
 ## Battery 
 - [ ] Add a battery indicator in the system tray.
@@ -20,6 +21,6 @@
 
 # Miscellaneous
 
-- [ ] Install Japanese fonts.
-- [ ] Install nerd fonts.
+- [x] Install Japanese fonts.
+- [x] Install nerd fonts.
 - [ ] Set up alacritty theme.
