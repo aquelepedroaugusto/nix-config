@@ -1,6 +1,10 @@
-{ config, lib, username, ... }:
+{ config, lib, username, pkgs, ... }:
 
 {
+  home.packages = with pkgs; [
+    swaybg
+  ];
+
   wayland.windowManager.niri =
   # ----- Variables -----
   let
@@ -30,6 +34,9 @@
     # Magic numbers.
     borderSize      = 4;
     titleBorderSize = 2;
+
+    # Wallpaper, relative to this file (modules/home/common/niri.nix).
+    wallpaperPath = ../../../assets/niri/wallpaper.png;
 
   in
   {
@@ -277,7 +284,14 @@
 
         # ----- Startup Commands -----
         ## Set up wallpaper:
-        #{ spawn-at-startup._args = ["swaybg" "--image" wallpaperPath]; }
+        # Set up wallpaper.
+        {
+          spawn-at-startup._args = [
+            "${pkgs.swaybg}/bin/swaybg"
+            "--image" "${wallpaperPath}"
+            "--mode" "fill"
+          ];
+        }
         ## Open Anki.
         #{ spawn-sh-at-startup._args = ["sleep 10 && flatpak run net.ankiweb.Anki"]; }
         ## Fix weird issues with xdg-open like Libredirect no working on Firefox.

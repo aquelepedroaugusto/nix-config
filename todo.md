@@ -13,6 +13,10 @@
 - [x] Set up waybar.
 - [x] Set up notification daemon.
 - [x] Set up display manager.
+- [x] Set up wallpaper.
+- [ ] Set up lockscreen.
+- [ ] Set up clipboard.
+  - [ ] Set up clipboard history.
 
 ## Battery 
 - [ ] Add a battery indicator in the system tray.
