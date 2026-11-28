@@ -82,7 +82,8 @@
         "Mod+d".spawn = ["rofi" "-show" "drun"];
         # Open bluetooth manager.
         "Mod+F11".spawn = ["alacritty" "--class=bluetui" "-e" "bluetui"];
-
+        # Open clipboard history.
+        "Mod+v".spawn = ["clipboard-history"];
         # Lock screen.
         "Mod+Escape".spawn = ["swaylock"];
 

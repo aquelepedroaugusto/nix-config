@@ -15,8 +15,8 @@
 - [x] Set up display manager.
 - [x] Set up wallpaper.
 - [x] Set up lockscreen.
-- [ ] Set up clipboard.
-  - [ ] Set up clipboard history.
+- [x] Set up clipboard.
+  - [x] Set up clipboard history.
 
 ## Battery 
 - [ ] Add a battery indicator in the system tray.
