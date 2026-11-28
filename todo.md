@@ -14,7 +14,7 @@
 - [x] Set up notification daemon.
 - [x] Set up display manager.
 - [x] Set up wallpaper.
-- [ ] Set up lockscreen.
+- [x] Set up lockscreen.
 - [ ] Set up clipboard.
   - [ ] Set up clipboard history.
 

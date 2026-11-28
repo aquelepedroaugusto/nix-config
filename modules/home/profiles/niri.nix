@@ -8,5 +8,6 @@
     ../common/rofi.nix
     ../common/xdg.nix
     ../common/mako.nix
+    ../common/swaylock.nix
   ]; 
 }

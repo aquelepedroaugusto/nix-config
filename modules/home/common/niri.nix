@@ -83,6 +83,9 @@
         # Open bluetooth manager.
         "Mod+F11".spawn = ["alacritty" "--class=bluetui" "-e" "bluetui"];
 
+        # Lock screen.
+        "Mod+Escape".spawn = ["swaylock"];
+
         # Close focused window.
         "Mod+c".close-window = {};
         "Alt+F4".close-window = {};
