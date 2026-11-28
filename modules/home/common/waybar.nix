@@ -198,6 +198,30 @@
             tooltip = true;
             tooltip-format = "Blank audio is playing in the background.";
           };
+
+          # Mako notification indicator.
+          # mako has no notification center and no event stream, so the module only shows
+          # the do-not-disturb state. It refreshes when `toggle-dnd` runs (signal 2).
+          "custom/mako" = {
+            # Both scripts come from mako.nix.
+            exec = "mako-status";
+            return-type = "json";
+            format = "{icon}";
+            format-icons = {
+              default = "";
+              dnd = "󰂛";
+            };
+            interval = "once";
+            # Used by `toggle-dnd`: pkill -RTMIN+2 waybar
+            signal = 2;
+            tooltip = true;
+            # Left click: show the last dismissed notification again.
+            on-click = "makoctl restore";
+            # Right click: toggle do-not-disturb.
+            on-click-right = "toggle-dnd";
+            # Middle click: dismiss all notifications.
+            on-click-middle = "makoctl dismiss --all";
+          };
         };
 
         # A function that merges an attribute with the module definitions
@@ -236,7 +260,7 @@
           "custom/blank-audio"
           "pulseaudio"
           "bluetooth"
-          "custom/notification"
+          "custom/mako"
           "network"
           "clock"
         ];

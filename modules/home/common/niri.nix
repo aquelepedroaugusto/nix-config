@@ -205,6 +205,18 @@
           _props.cooldown-ms = 150;
           focus-column-left = {};
         };
+
+        # --- Notification Keybindings ---
+
+        # Show the last dismissed notification again (replaces the swaync bind).
+        "Mod+Shift+n".spawn = ["makoctl" "restore"];
+        # Toggle do-not-disturb.
+        "Mod+Shift+d".spawn = ["toggle-dnd"];
+        # Dismiss the newest notification / all notifications.
+        "Mod+BackSpace".spawn = ["makoctl" "dismiss"];
+        "Mod+Shift+BackSpace".spawn = ["makoctl" "dismiss" "--all"];
+        # Run the default action of the newest notification.
+        "Mod+Control+n".spawn = ["makoctl" "invoke"];
       };
 
       # ----- Layout Settings -----

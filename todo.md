@@ -10,7 +10,8 @@
 ## Window Manager
 
 - [x] Set up Niri with my previous configuration. (Only the WM)
-- [ ] Set up waybar.
+- [x] Set up waybar.
+- [x] Set up notification daemon.
 
 ## Battery 
 - [ ] Add a battery indicator in the system tray.

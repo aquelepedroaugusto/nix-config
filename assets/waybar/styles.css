@@ -188,3 +188,16 @@ label.module {
   font-size: 22px;
   margin-bottom: -3px;
 }
+
+
+/* --- Mako Notification Indicator Styles --- */
+
+#custom-mako {
+  font-size: 21px;
+  color: @foreground;
+  margin-left: 6px;
+}
+
+#custom-mako.dnd {
+  color: @gray;
+}

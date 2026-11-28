@@ -7,5 +7,6 @@
     ../common/waybar.nix
     ../common/rofi.nix
     ../common/xdg.nix
+    ../common/mako.nix
   ]; 
 }
