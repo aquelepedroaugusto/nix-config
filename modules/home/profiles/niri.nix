@@ -12,5 +12,8 @@
     ../desktop/clipboard.nix
     ../desktop/swayidle.nix
     ../desktop/cursor.nix
+    ../desktop/gtk.nix
+
+    ../common/desktop-apps.nix
   ]; 
 }
