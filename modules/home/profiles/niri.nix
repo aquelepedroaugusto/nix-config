@@ -2,14 +2,14 @@
 
 {
   imports = [
-    ../common/niri.nix
-    ../common/wlr-which-key.nix
-    ../common/waybar.nix
-    ../common/rofi.nix
-    ../common/xdg.nix
-    ../common/mako.nix
-    ../common/swaylock.nix
-    ../common/clipboard.nix
-    ../common/swayidle.nix
+    ../desktop/niri.nix
+    ../desktop/wlr-which-key.nix
+    ../desktop/waybar.nix
+    ../desktop/rofi.nix
+    ../desktop/xdg.nix
+    ../desktop/mako.nix
+    ../desktop/swaylock.nix
+    ../desktop/clipboard.nix
+    ../desktop/swayidle.nix
   ]; 
 }
