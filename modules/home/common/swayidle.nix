@@ -20,15 +20,15 @@ in
     enable = true;
 
     # Reactions to system events.
-    events = [
+    events = {
       # Lock before suspending (lid closed, power key, idle suspend), so the
       # session is already locked when the laptop wakes up.
-      { event = "before-sleep"; command = lock; }
+      before-sleep = lock;
       # Lock on request, e.g. from `loginctl lock-session`.
-      { event = "lock"; command = lock; }
+      lock = lock;
       # Make sure the monitors are back on after waking up.
-      { event = "after-resume"; command = display "on"; }
-    ];
+      after-resume = display "on";
+    };
 
     # Reactions to inactivity (seconds).
     timeouts = [

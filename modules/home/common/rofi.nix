@@ -8,18 +8,15 @@
     # Stylesheet in .rasi format.
     theme = ../../../assets/rofi/styles.rasi;
 
-    # Enabled modes. Keeping this list short also keeps startup fast.
-    modes = [
-      "drun"
-      "emoji"
-    ];
-
     # Installed plugins.
     plugins = with pkgs; [
       rofi-emoji
     ];
 
-    extraConfig = {
+    settings = {
+      # Enabled modes (comma-separated). Keeping this short keeps startup fast.
+      modes = "drun,emoji";
+
       # ----- Application launcher (drun) -----
 
       # The message/icon to show before the app launcher prompt.
