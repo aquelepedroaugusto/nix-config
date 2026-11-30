@@ -15,5 +15,6 @@
     ../desktop/gtk.nix
 
     ../common/desktop-apps.nix
+    ../common/firefox.nix
   ]; 
 }

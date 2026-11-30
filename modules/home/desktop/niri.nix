@@ -5,8 +5,6 @@
     swaybg
   ];
 
-  { ... }:
-
   # Run Electron apps under wayland.
   home.sessionVariables = {
     NIXOS_OZONE_WL = "1";
