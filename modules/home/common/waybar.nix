@@ -1,4 +1,4 @@
-{ config, pkgs, lib, ... }:
+{ config, pkgs, lib, osConfig ? { }, ... }:
 
 {
   # Enable Waybar.
@@ -23,6 +23,9 @@
         blue       = "#458588";
         lightBlue  = "#83a598";
         purple     = "#b16286";
+
+        # Laptop profile boolean variable.
+        isLaptop = osConfig.custom.profiles.laptop.loaded or false;
 
         waybarModules = {
           # ----- Module Definitions -----
@@ -222,6 +225,22 @@
             # Middle click: dismiss all notifications.
             on-click-middle = "makoctl dismiss --all";
           };
+
+          # Battery indicator.
+          battery = {
+            interval = 30;
+            # Used as CSS classes: #battery.warning / #battery.critical
+            states = {
+              warning = 30;
+              critical = 15;
+            };
+            format = "{icon}";
+            format-charging = "󰂄";
+            format-plugged = "󰚥";
+            # Set to your charge limit (see services.tlp in the NixOS part), if any.
+            full-at = 80;
+            format-icons = [ "󰁺" "󰁻" "󰁼" "󰁽" "󰁾" "󰁿" "󰂀" "󰂁" "󰂂" "󰁹" ];
+          };
         };
 
         # A function that merges an attribute with the module definitions
@@ -262,8 +281,10 @@
           "bluetooth"
           "custom/mako"
           "network"
-          "clock"
-        ];
+        ]
+        # Only add the battery module if the home manager laptop profile has been loaded.
+        ++ lib.optional isLaptop "battery"
+        ++ [ "clock" ];
       };
     };
   };

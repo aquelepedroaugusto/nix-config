@@ -201,3 +201,22 @@ label.module {
 #custom-mako.dnd {
   color: @gray;
 }
+
+/* --- Battery Module Styles --- */
+
+#battery {
+  color: @foreground;
+  font-size: 22px;
+}
+
+#battery.charging {
+  color: @green;
+}
+
+#battery.warning:not(.charging) {
+  color: @orange;
+}
+
+#battery.critical:not(.charging) {
+  color: @red;
+}
