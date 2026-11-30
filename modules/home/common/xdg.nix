@@ -1,4 +1,4 @@
-{ ... }:
+{ config, ... }:
 
 # A module to manage XDG settings in general, to prevent clogging 'home.nix'.
 
@@ -8,8 +8,22 @@ let
   # rofi discard invalid entries, which would let the package's own entry show up
   # again. The command is never run, since the entry is hidden.
   hidden = name: { inherit name; exec = "true"; noDisplay = true; };
+
+  username = config.home.username;
 in
 {
+  home.file = {
+    # Create symlinks to desktop entries located in /etc/profiles/per-user...
+    # in order create a "copy" of them in the user directory.
+    # This is to get rid of Rofi entries in the application launcher.
+    ".local/share/applications/rofi.desktop" = {
+      source = config.lib.file.mkOutOfStoreSymlink "/etc/profiles/per-user/${username}/share/applications/rofi.desktop";
+    };
+    ".local/share/applications/rofi-theme-selector.desktop" = {
+      source = config.lib.file.mkOutOfStoreSymlink "/etc/profiles/per-user/${username}/share/applications/rofi-theme-selector.desktop";
+    };
+  };
+
   xdg = {
     # ----- Desktop Entries -----
     # Add/override XDG entry files.
