@@ -10,5 +10,6 @@
     ../common/mako.nix
     ../common/swaylock.nix
     ../common/clipboard.nix
+    ../common/swayidle.nix
   ]; 
 }
