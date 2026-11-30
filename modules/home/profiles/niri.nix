@@ -11,5 +11,6 @@
     ../desktop/swaylock.nix
     ../desktop/clipboard.nix
     ../desktop/swayidle.nix
+    ../desktop/cursor.nix
   ]; 
 }
