@@ -10,5 +10,7 @@
     ../common/neovim.nix
     # Terminal
     ../common/terminal.nix
+    # Shell configuration.
+    ../common/shell.nix
   ];
 }
