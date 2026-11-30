@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 
 # NixOS-level power management for laptops. Import it only from the laptop
 # profile / host (e.g. modules/nixos/profiles/laptop.nix).
@@ -42,4 +42,18 @@
   # D-Bus service that reports battery state. Window managers don't pull it
   # in, but some applications use it to show battery status.
   services.upower.enable = true;
+
+  # Battery notifications, shown through mako.
+  systemd.user.services.batsignal = {
+    description = "Battery level notifications";
+    wantedBy = [ "graphical-session.target" ];
+    partOf = [ "graphical-session.target" ];
+    after = [ "graphical-session.target" ];
+    serviceConfig = {
+      # -w: warning level, -c: critical level, -f: full level,
+      # -d 0: no "danger" action, -m: seconds between checks.
+      ExecStart = "${pkgs.batsignal}/bin/batsignal -w 25 -c 10 -d 0 -f 80 -m 30";
+      Restart = "on-failure";
+    };
+  };
 }
