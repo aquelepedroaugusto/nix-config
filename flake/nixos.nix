@@ -7,6 +7,8 @@ let
       specialArgs = { inherit inputs; };
 
       modules = [
+        # Disko module to partitioning to the configuration.
+        inputs.disko.nixosModules.disko
         # Home manager modules that integrates it to the system module.
         inputs.home-manager.nixosModules.home-manager
         ../hosts/${hostname}

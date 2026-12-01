@@ -9,6 +9,9 @@
     # Configurations specific to this machine.
     ./local.nix
 
+    # Disk layout.
+    ../../disko/hosts/portatil.nix
+
     # Import the laptop profile.
     ../../modules/nixos/profiles/laptop.nix
   ];
