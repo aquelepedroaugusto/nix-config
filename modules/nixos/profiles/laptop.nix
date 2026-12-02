@@ -12,6 +12,8 @@
     ../common/greetd.nix
     # Laptop power management.
     ../common/power-laptop.nix
+    # Boot loader.
+    ../common/systemd-boot.nix
   ];
 
   # Flag other modules can read to know that this profile is in use.
